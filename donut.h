@@ -5,6 +5,8 @@
 #include <stdio.h>
 #include <math.h>
 
+#define MAX(a,b) ((a)>(b)?(a):(b))
+
 #define SCREEN_WIDTH 640
 #define SCREEN_HEIGHT 640
 
