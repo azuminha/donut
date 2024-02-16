@@ -11,7 +11,7 @@ point3d light3 = {-5, 0, -5};
 //center nao deve ter passado pela funcao map antes
 void draw_circle(point2d center, double radius){
 	double angle = 0;
-	static display buf[198135*4];
+	static display buf[198135];
 
 	int buf_index = 0;
 
@@ -50,7 +50,7 @@ void draw_circle(point2d center, double radius){
 
 //			aux = map(aux);
 			if(lv > 0){
-				int alp = 255 * lv / 5;
+				int alp = 255 * lv / 1;
 				alp = (alp > 255 ? 255 : alp);
 //				DrawPixel(aux.x, aux.y, (Color){0, 255, 0, alp});
 				buf[buf_index].p = tmp3;
@@ -61,14 +61,14 @@ void draw_circle(point2d center, double radius){
 			}
 			buf_index++;
 		}
-		angle += 0.005;
+		angle += 0.020;
 	}
 
 	static_angle += 0.15;
 	//n_static_angle += 0.01;
 	
-	my_qsort(buf, 0, 198135*4-1);
-	for(int i=0; i<198135*4; ++i){
+	my_qsort(buf, 0, 198135-1);
+	for(int i=0; i<198135; ++i){
 		point2d p;
 		p.x = buf[i].p.x;
 		p.y = buf[i].p.y;
