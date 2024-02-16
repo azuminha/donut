@@ -21,7 +21,7 @@ int main(){
             DrawText("DONUT", 0, 0, 16, WHITE);
 
             //draw line 0 0 0.5 0.5
-            DrawLine(p1.x, p1.y, p2.x, p2.y, RED);
+            //DrawLine(p1.x, p1.y, p2.x, p2.y, RED);
             draw_circle((point2d){0.50, 0.0}, 0.25);
         EndDrawing();
     }

@@ -1,13 +1,19 @@
 #include "donut.h"
 #include <raylib.h>
+#include <stdio.h>
 
-point3d light1 = {10, 10, 10};
+double static_angle = 0;
+double n_static_angle = 0;
+
+point3d light1 = {0, 0, 10};
 point3d light2 = {-10, -10, -10};
 point3d light3 = {-5, 0, -5};
 //center nao deve ter passado pela funcao map antes
 void draw_circle(point2d center, double radius){
 	double angle = 0;
-	static double static_angle = 0;
+	static display buf[198135*4];
+
+	int buf_index = 0;
 
 	while(angle <= 2*PI){
 		for(double i=0; i<2*PI; i+=0.01){
@@ -35,22 +41,40 @@ void draw_circle(point2d center, double radius){
 			
 			//(N ^ light)
 			double lv1 = N.x * light1.x + N.y * light1.y + N.z * light1.z;
-			double lv2 = N.x * light2.x + N.y * light2.y + N.z * light2.z;
-			double lv3 = N.x * light3.x + N.y * light3.y + N.z * light3.z;
-			lv2 = 0;
-			lv3 = 0;
-			double lv = MAX(MAX(lv1, lv2), lv3);
+	//		double lv2 = N.x * light2.x + N.y * light2.y + N.z * light2.z;
+	//		double lv3 = N.x * light3.x + N.y * light3.y + N.z * light3.z;
+	//		lv2 = 0;
+	//		lv3 = 0;
+	//		double lv = MAX(MAX(lv1, lv2), lv3);
+			double lv = lv1;
 
-			aux = map(aux);
+//			aux = map(aux);
 			if(lv > 0){
 				int alp = 255 * lv / 5;
 				alp = (alp > 255 ? 255 : alp);
-				DrawPixel(aux.x, aux.y, (Color){0, 255, 0, alp});
+//				DrawPixel(aux.x, aux.y, (Color){0, 255, 0, alp});
+				buf[buf_index].p = tmp3;
+				buf[buf_index].c = (Color){alp, alp, alp, 255};
+			}else{
+				buf[buf_index].p = tmp3;
+				buf[buf_index].c = (Color){255, 255, 255, 0};
 			}
+			buf_index++;
 		}
-		angle += 0.01;
+		angle += 0.005;
 	}
-	static_angle += 0.05;
+
+	static_angle += 0.15;
+	//n_static_angle += 0.01;
+	
+	my_qsort(buf, 0, 198135*4-1);
+	for(int i=0; i<198135*4; ++i){
+		point2d p;
+		p.x = buf[i].p.x;
+		p.y = buf[i].p.y;
+		p = map(p);
+		DrawPixel(p.x, p.y, buf[i].c);
+	}
 }
 
 point3d rotate_z(point3d p, double a){
